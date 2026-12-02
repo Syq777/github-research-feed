@@ -8,7 +8,7 @@ import sys
 
 SKILL = Path(__file__).resolve().parents[1]
 TEMPLATE = SKILL / "assets" / "repository"
-TEMPLATE_FILES = ["build.py", "render_site.py", "update.py", "README.md", "AGENTS.md",
+TEMPLATE_FILES = ["check_daily.py", "test_check_daily.py", "build.py", "render_site.py", "update.py", "README.md", "AGENTS.md",
                   "research/README.md", "workflow.yml", "test_build.py", "research_ai.py", "test_research_ai.py", "digest.py", "test_digest.py",
                   "poll_sources.py", "source_report.py", "test_poll_sources.py", "balance.py", "test_balance.py"]
 
