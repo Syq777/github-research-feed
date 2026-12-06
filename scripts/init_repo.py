@@ -13,6 +13,14 @@ TEMPLATE_FILES = ["check_daily.py", "test_check_daily.py", "build.py", "render_s
                   "poll_sources.py", "source_report.py", "test_poll_sources.py", "balance.py", "test_balance.py"]
 
 
+FONT_ASSETS = ['assets/fonts/linhai-lishu/font.css', 'assets/fonts/linhai-lishu/NOTICE.md']
+font_css = TEMPLATE / FONT_ASSETS[0]
+if font_css.is_file():
+    FONT_ASSETS += ['assets/fonts/linhai-lishu/' + Path(name).name
+                   for name in re.findall(r'url\("([^\"]+\.woff2)"\)', font_css.read_text())]
+TEMPLATE_FILES += FONT_ASSETS
+
+
 def check_install():
     required = [SKILL / "LICENSE", SKILL / "references/data.md", SKILL / "references/github.md"]
     required += [TEMPLATE / name for name in TEMPLATE_FILES]
